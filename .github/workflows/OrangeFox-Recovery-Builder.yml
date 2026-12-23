@@ -111,8 +111,7 @@ jobs:
       run: |
         pwd ; ls -l && \
         grep -q 'TW_MAX_BRIGHTNESS' ${GITHUB_WORKSPACE}/OrangeFox/fox_12.1/${{ github.event.inputs.DEVICE_PATH }}/BoardConfig.mk || \
-        echo 'TW_MAX_BRIGHTNESS := 255' >> ${GITHUB_WORKSPACE}/OrangeFox/fox_12.1/110
-        /BoardConfig.mk
+        echo 'TW_MAX_BRIGHTNESS := 255' >> ${GITHUB_WORKSPACE}/OrangeFox/${GITHUB_WORKSPACE}/OrangeFox/fox_12.1/${{ github.event.inputs.DEVICE_PATH }}/BoardConfig.mk
 
     - name: Check Manifest Branch
       uses: haya14busa/action-cond@v1
