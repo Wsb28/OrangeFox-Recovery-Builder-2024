@@ -23,7 +23,7 @@ on:
       DEVICE_PATH:
         description: 'Specify your device path.'
         required: true
-        default: 'device/asus/I006D'
+        default: '${{ github.event.inputs.DEVICE_PATH }}'
       DEVICE_NAME:
         description: 'Specify your Device Codename.'
         required: true
@@ -110,8 +110,9 @@ jobs:
     - name: Ensure TW_MAX_BRIGHTNESS is set
       run: |
         pwd ; ls -l && \
-        grep -q 'TW_MAX_BRIGHTNESS' ${GITHUB_WORKSPACE}/OrangeFox/fox_12.1/device/asus/I006D/BoardConfig.mk || \
-        echo 'TW_MAX_BRIGHTNESS := 255' >> ${GITHUB_WORKSPACE}/OrangeFox/fox_12.1/device/asus/I006D/BoardConfig.mk
+        grep -q 'TW_MAX_BRIGHTNESS' ${GITHUB_WORKSPACE}/OrangeFox/fox_12.1/${{ github.event.inputs.DEVICE_PATH }}/BoardConfig.mk || \
+        echo 'TW_MAX_BRIGHTNESS := 255' >> ${GITHUB_WORKSPACE}/OrangeFox/fox_12.1/110
+        /BoardConfig.mk
 
     - name: Check Manifest Branch
       uses: haya14busa/action-cond@v1
